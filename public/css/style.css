@@ -5,6 +5,8 @@ body {
     color: #1c2433;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+
 header {
     display: flex;
     justify-content: space-between;
@@ -77,3 +79,28 @@ a.btn { display: inline-block; background: #0e8f8a; color: #fff; padding: 8px 16
 td a { margin-right: 8px; }
 td form { display: inline; margin: 0; }
 button.hapus { background: #b42318; }
+
+/* Kartu login dan registrasi */
+.auth-card {
+    max-width: 440px;
+    margin: 72px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 14px;
+    border-top: 4px solid #0e8f8a;
+    box-shadow: 0 4px 24px rgba(18, 49, 92, .10);
+}
+.auth-card h1 { margin: 0 0 6px; text-align: center; font-size: 30px; }
+.auth-sub { margin: 0 0 28px; text-align: center; color: #5b6678; font-size: 15px;}
+.auth-card input { padding: 11px 12px; font-size: 15px; }
+.btn-block { width: 100%; padding: 12px; margin-top: 8px; font-size: 16px; }
+.auth-alt { margin: 20px 0 0; text-align: center; color: #5b6678; }
+.auth-alt a { color: #0e8f8a; font-weight: 600; text-decoration: none; }
+.auth-alt a:hover { text-decoration: underline; }
+
+/* Sorotan saat kolom diisi (berlaku di semua form) */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0e8f8a;
+    box-shadow: 0 0 0 3px rgba(14, 143, 138, .15);
+}
