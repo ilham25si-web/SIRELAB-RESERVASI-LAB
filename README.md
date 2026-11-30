@@ -1,58 +1,162 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIRELAB — Reservasi Laboratorium Politeknik Caltex Riau
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk memesan laboratorium kampus. Mahasiswa dan dosen melihat laboratorium beserta fasilitas dan jadwal tetapnya, mengajukan reservasi, lalu memantau persetujuannya. Admin mengelola data laboratorium dan memproses reservasi.
 
-## About Laravel
+Proyek akhir mata kuliah **Praktikum Pemrograman Framework** — Program Studi Sistem Informasi, Politeknik Caltex Riau.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| | |
+|---|---|
+| Nama | Muhammad Ilham |
+| NIM | 2557301079 |
+| Kelas | 2 SI.C |
+| Dosen pengampu | Anggy Trisnadoli S.S.T., M.T. |
+| PLP | Hidayatul Mukmin S.Tr.Kom. |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Laravel 13 dan PHP 8.4
+- MySQL 8 (database `sirelab`)
+- Blade (layout, component, dan partial) dengan CSS biasa di `public/css/style.css`, tanpa Node.js
+- Laragon sebagai lingkungan pengembangan di Windows
 
-## Learning Laravel
+## Fitur
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Tamu (tanpa login)
+- Beranda dengan ringkasan sistem dan tiga laboratorium aktif terbaru
+- Daftar laboratorium dengan pencarian nama, filter kapasitas minimal, dan pagination
+- Detail laboratorium: fasilitas (jumlah dan kondisi) dan jadwal tetap
+- Registrasi akun baru dan login
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Pengguna (mahasiswa/dosen)
+- Mengajukan reservasi dengan validasi tanggal, jam, dan jumlah peserta
+- Cek bentrok otomatis terhadap jadwal tetap laboratorium dan reservasi yang sudah disetujui
+- Unggah lampiran lebih dari satu berkas (PDF, JPG, PNG, maksimal 2 MB per berkas)
+- Riwayat reservasi sendiri dan pembatalan reservasi yang masih menunggu
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Admin
+- Dashboard dan kelola reservasi (cari, filter status, setujui, tolak dengan catatan)
+- CRUD laboratorium dengan unggah foto, termasuk penggantian dan penghapusan foto
+- Mengatur fasilitas tiap laboratorium (jumlah dan kondisi) dan CRUD fasilitas
+- CRUD jadwal tetap laboratorium
+- Laporan reservasi per periode dengan riwayat laporan dan cetak
 
-## Agentic Development
+## Aturan bisnis penting
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Dua kegiatan tidak boleh tumpang tindih. Waktu dianggap bentrok bila `mulai A < selesai B` dan `selesai A > mulai B`, dicek terhadap reservasi berstatus disetujui dan jadwal tetap laboratorium (berdasarkan nama hari).
+- Saat admin menyetujui, pengecekan bentrok diulang untuk menghindari dua reservasi disetujui pada waktu yang sama.
+- Laboratorium yang sudah punya reservasi tidak dapat dihapus; ubah statusnya menjadi nonaktif.
+- Role akun hasil registrasi selalu `pengguna`. Akun admin hanya dibuat lewat seeder.
+
+## Cara pasang
+
+Prasyarat: PHP 8.4, Composer, dan MySQL (mis. lewat Laragon).
 
 ```bash
-composer require laravel/boost --dev
+# 1. Ambil kode dan pasang dependensi
+git clone https://github.com/ilham25si-web/SIRELAB-RESERVASI-LAB.git
+cd SIRELAB-RESERVASI-LAB
+composer install
 
-php artisan boost:install
+# 2. Siapkan konfigurasi
+copy .env.example .env        # Windows (Linux/Mac: cp .env.example .env)
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database kosong bernama `sirelab`, lalu sesuaikan `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sirelab
+DB_USERNAME=root
+DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=en
+APP_TIMEZONE=Asia/Jakarta
+```
 
-## Code of Conduct
+```bash
+# 3. Buat tabel, isi data awal, dan hubungkan folder unggahan
+php artisan migrate --seed
+php artisan storage:link
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 4. Jalankan
+php artisan serve
+```
 
-## Security Vulnerabilities
+Buka `http://127.0.0.1:8000`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Akun contoh
 
-## License
+Dibuat oleh seeder (`php artisan migrate --seed`).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Admin | admin@pcr.ac.id | password |
+| Pengguna | ilham25si@mahasiswa.pcr.ac.id | password |
+
+## Rute utama
+
+| Area | Alamat | Keterangan |
+|---|---|---|
+| Publik | `/` | Beranda |
+| Publik | `/laboratorium`, `/laboratorium/{id}` | Daftar dan detail laboratorium |
+| Publik | `/login`, `/register` | Masuk dan registrasi |
+| Pengguna | `/laboratorium/{id}/reservasi` | Form dan simpan reservasi |
+| Pengguna | `/reservasi`, `/reservasi/{id}/batal` | Riwayat dan pembatalan |
+| Admin | `/admin` | Dashboard |
+| Admin | `/admin/reservasi` | Kelola reservasi (setujui dan tolak) |
+| Admin | `/admin/laboratorium` | CRUD laboratorium, fasilitas lab, dan jadwal |
+| Admin | `/admin/fasilitas` | CRUD fasilitas |
+| Admin | `/admin/laporan` | Laporan reservasi |
+
+Area pengguna dilindungi middleware `auth` dan `role:pengguna`; area admin dilindungi `auth` dan `role:admin`.
+
+## Basis data
+
+![ERD SIRELAB](docs/erd.png)
+
+Delapan tabel utama:
+
+| Tabel | Fungsi |
+|---|---|
+| `users` | Akun dengan role `admin` atau `pengguna` |
+| `laboratorium` | Data laboratorium, foto, dan status aktif/nonaktif |
+| `fasilitas` | Master fasilitas |
+| `lab_fasilitas` | Penghubung laboratorium dan fasilitas, menyimpan jumlah dan kondisi |
+| `jadwal_lab` | Jadwal tetap mingguan per laboratorium |
+| `reservasi` | Pengajuan reservasi beserta status dan catatan admin |
+| `reservasi_lampiran` | Berkas lampiran milik reservasi (satu reservasi, banyak berkas) |
+| `laporan` | Riwayat laporan yang pernah dibuat admin (periode dan waktu cetak) |
+
+Kunci utama memakai nama kolom tersendiri (`id_user`, `id_lab`, `id_reservasi`, dan seterusnya), sehingga setiap model Eloquent menetapkan `$primaryKey` dan, bila tabel tidak punya `created_at/updated_at`, `$timestamps = false`.
+
+Relasi utama:
+- `users` 1 — N `reservasi` (pengaju) dan 1 — N `reservasi` melalui `diverifikasi_oleh` (admin pemroses)
+- `users` 1 — N `laporan`
+- `laboratorium` 1 — N `reservasi`, 1 — N `jadwal_lab`
+- `laboratorium` N — N `fasilitas` melalui `lab_fasilitas` (kolom pivot `jumlah` dan `kondisi`)
+- `reservasi` 1 — N `reservasi_lampiran`
+
+## Struktur kode
+
+```
+app/Http/Controllers/   Controller publik, pengguna, dan Admin* untuk area admin
+app/Http/Middleware/    RoleMiddleware (alias "role")
+app/Models/             Model Eloquent beserta relasinya
+database/migrations/    Skema tabel
+database/seeders/       Akun contoh, laboratorium, fasilitas, dan jadwal awal
+lang/id/validation.php  Pesan validasi berbahasa Indonesia
+resources/views/
+    layouts/            Kerangka halaman
+    partials/           Navbar
+    components/         alert, lab-card, input
+    auth/ laboratorium/ reservasi/ pengguna/ admin/
+routes/web.php          Seluruh rute
+```
+
+## Konsep yang diterapkan
+
+Route, Controller, dan Blade (layout, component, partial) · Migration dan Seeder · Relasi Eloquent (belongsTo, hasMany, belongsToMany dengan pivot) · Autentikasi dan Middleware berbasis role · Unggah satu berkas (foto laboratorium) dan banyak berkas (lampiran reservasi) · Flash message · Pencarian, filter, dan pagination · Validasi server dengan pesan bahasa Indonesia · Area tamu dan area admin yang terpisah.
