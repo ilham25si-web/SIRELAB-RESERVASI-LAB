@@ -32,7 +32,20 @@ Route::get('/admin', function () {
 })->name('admin.dashboard')->middleware(['auth', 'role:admin']);
 
 Route::get('/pengguna', function () {
-    return view('pengguna.dashboard');
+    $id = auth()->id();
+
+    $ringkas = \App\Models\Reservasi::where('id_user', $id)
+        ->selectRaw('status, count(*) as total')
+        ->groupBy('status')
+        ->pluck('total', 'status');
+
+    $terbaru = \App\Models\Reservasi::with('laboratorium')
+        ->where('id_user', $id)
+        ->latest()
+        ->take(3)
+        ->get();
+
+    return view('pengguna.dashboard', compact('ringkas', 'terbaru'));
 })->name('pengguna.dashboard')->middleware(['auth', 'role:pengguna']);
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

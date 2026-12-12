@@ -1,106 +1,20 @@
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #1c2433;
-}
+body { background: #f4f6fa; }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* Animasi masuk halus */
+@keyframes naik { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+main > * { animation: naik .5s ease both; }
+main > *:nth-child(2) { animation-delay: .08s; }
+main > *:nth-child(3) { animation-delay: .16s; }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 24px;
-    background: #12315c;
-    color: #fff;
-}
-header a { color: #fff; text-decoration: none; }
-header a:hover { text-decoration: underline; }
-
-
-header form {
-    margin: 0;
-}
-
-button {
-    padding: 8px 16px;
-    border: 0;
-    border-radius: 6px;
-    background: #0e8f8a;
-    color: #fff;
-    cursor: pointer;
-}
-
-main {
-    max-width: 1000px;
-    margin: 24px auto;
-    padding: 0 16px;
-}
-
-header div { display: flex; align-items: center; gap: 16px; }
-
-/* Alert flash */
-.alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
-.alert-sukses { background: #e6f6ec; color: #14532d; border: 1px solid #86d4a4; }
-.alert-error  { background: #fdecec; color: #7f1d1d; border: 1px solid #f1a5a5; }
-
-/* Tabel */
-table { width: 100%; border-collapse: collapse; background: #fff; }
-th, td { border: 1px solid #d9dee7; padding: 8px 10px; text-align: left; vertical-align: top; }
-th { background: #eef2f8; }
-
-/* Form */
-form div { margin-bottom: 12px; }
-label { display: block; margin-bottom: 4px; font-weight: 600; }
-input, select, textarea {
-    padding: 8px 10px; border: 1px solid #c5ccd8; border-radius: 6px; font: inherit;
-}
-form div input, form div select, form div textarea { width: 100%; max-width: 420px; }
-small { display: block; margin-top: 4px; color: #b42318; }
-button:hover { opacity: .9; }
-
-/* Pagination */
-.pagination { display: flex; gap: 4px; list-style: none; padding: 0; margin: 16px 0; }
-.pagination a, .pagination span {
-    display: block; padding: 6px 10px; border: 1px solid #c5ccd8; border-radius: 6px;
-    text-decoration: none; color: #12315c;
-}
-.pagination .active span, .pagination .active a { background: #12315c; color: #fff; }
-.pagination .disabled span { color: #9aa4b5; }
-
-/* Cetak */
-@media print {
-    header, button, .no-print { display: none; }
-}
-
-a.btn { display: inline-block; background: #0e8f8a; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; }
-
-td a { margin-right: 8px; }
-td form { display: inline; margin: 0; }
-button.hapus { background: #b42318; }
+.hero { background: linear-gradient(135deg, #12315c, #0e8f8a); }
+.kartu-hover { transition: transform .2s, box-shadow .2s; }
+.kartu-hover:hover { transform: translateY(-4px); box-shadow: 0 .6rem 1.2rem rgba(18, 49, 92, .15) !important; }
 
 /* Kartu login dan registrasi */
-.auth-card {
-    max-width: 440px;
-    margin: 72px auto;
-    padding: 40px;
-    background: #fff;
-    border-radius: 14px;
-    border-top: 4px solid #0e8f8a;
-    box-shadow: 0 4px 24px rgba(18, 49, 92, .10);
-}
-.auth-card h1 { margin: 0 0 6px; text-align: center; font-size: 30px; }
-.auth-sub { margin: 0 0 28px; text-align: center; color: #5b6678; font-size: 15px;}
-.auth-card input { padding: 11px 12px; font-size: 15px; }
-.btn-block { width: 100%; padding: 12px; margin-top: 8px; font-size: 16px; }
-.auth-alt { margin: 20px 0 0; text-align: center; color: #5b6678; }
-.auth-alt a { color: #0e8f8a; font-weight: 600; text-decoration: none; }
-.auth-alt a:hover { text-decoration: underline; }
+.auth-card { max-width: 440px; margin: 40px auto; padding: 36px; background: #fff; border-radius: 16px; border-top: 4px solid #0e8f8a; box-shadow: 0 10px 30px rgba(18, 49, 92, .12); }
 
-/* Sorotan saat kolom diisi (berlaku di semua form) */
-input:focus, select:focus, textarea:focus {
-    outline: none;
-    border-color: #0e8f8a;
-    box-shadow: 0 0 0 3px rgba(14, 143, 138, .15);
-}
+@media print { .no-print { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Perlebar area konten di layar besar (navbar dan isi halaman ikut sejajar) */
+.container { max-width: 1600px; }
