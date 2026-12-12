@@ -18,3 +18,6 @@ main > *:nth-child(3) { animation-delay: .16s; }
 
 /* Perlebar area konten di layar besar (navbar dan isi halaman ikut sejajar) */
 .container { max-width: 1600px; }
+
+/* Empat langkah cara memesan: otomatis menyesuaikan lebar layar */
+.grid-langkah { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
