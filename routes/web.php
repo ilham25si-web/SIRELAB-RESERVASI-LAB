@@ -28,7 +28,18 @@ Route::get('/register', [RegisterController::class, 'create'])->name('register')
 Route::post('/register', [RegisterController::class, 'store'])->name('register.proses');
 
 Route::get('/admin', function () {
-    return view('admin.dashboard');
+    $menunggu       = \App\Models\Reservasi::where('status', 'menunggu')->count();
+    $totalReservasi = \App\Models\Reservasi::count();
+    $labAktif       = \App\Models\Laboratorium::where('status', 'aktif')->count();
+    $totalPengguna  = \App\Models\User::where('role', 'pengguna')->count();
+
+    $perluDiproses = \App\Models\Reservasi::with('laboratorium')
+        ->where('status', 'menunggu')
+        ->orderBy('tanggal')
+        ->take(5)
+        ->get();
+
+    return view('admin.dashboard', compact('menunggu', 'totalReservasi', 'labAktif', 'totalPengguna', 'perluDiproses'));
 })->name('admin.dashboard')->middleware(['auth', 'role:admin']);
 
 Route::get('/pengguna', function () {
