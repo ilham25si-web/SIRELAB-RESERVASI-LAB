@@ -55,7 +55,7 @@
                                         <i class="bi bi-calendar-week"></i> Jadwal
                                     </a>
                                     <form method="POST" action="{{ route('admin.laboratorium.destroy', $l->id_lab) }}"
-                                          onsubmit="return confirm('Yakin hapus laboratorium ini?')">
+                                         data-konfirmasi="Laboratorium ini akan dihapus. Lanjutkan?" data-tombol="Ya, hapus"
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger">

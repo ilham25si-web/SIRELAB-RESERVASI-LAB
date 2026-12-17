@@ -36,7 +36,7 @@
                                         <i class="bi bi-pencil"></i> Edit
                                     </a>
                                     <form method="POST" action="{{ route('admin.jadwal.destroy', $j->id_jadwal) }}"
-                                          onsubmit="return confirm('Hapus jadwal ini?')">
+                                          data-konfirmasi="Jadwal ini akan dihapus. Lanjutkan?" data-tombol="Ya, hapus"
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger">

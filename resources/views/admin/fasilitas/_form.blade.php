@@ -1,15 +1,10 @@
-<div>
-    <label for="nama_fasilitas">Nama fasilitas</label>
-    <input type="text" id="nama_fasilitas" name="nama_fasilitas"
-           value="{{ old('nama_fasilitas', $fasilitas->nama_fasilitas ?? '') }}">
-    @error('nama_fasilitas') <small>{{ $message }}</small> @enderror
-</div>
+@php $fs = $fasilitas ?? null; @endphp
 
-<div>
-    <label for="deskripsi">Deskripsi</label>
-    <textarea id="deskripsi" name="deskripsi" rows="3">{{ old('deskripsi', $fasilitas->deskripsi ?? '') }}</textarea>
-    @error('deskripsi') <small>{{ $message }}</small> @enderror
-</div>
+<x-input name="nama_fasilitas" label="Nama fasilitas" :value="$fs->nama_fasilitas ?? null" />
 
-<button type="submit">Simpan</button>
-<a href="{{ route('admin.fasilitas.index') }}">Batal</a>
+<div class="mb-3">
+    <label for="deskripsi" class="form-label">Deskripsi</label>
+    <textarea id="deskripsi" name="deskripsi" rows="3"
+              class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi', $fs->deskripsi ?? '') }}</textarea>
+    @error('deskripsi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+</div>

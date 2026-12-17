@@ -37,7 +37,7 @@
                             <td>
                                 @if ($r->status === 'menunggu')
                                     <form method="POST" action="{{ route('reservasi.batal', $r->id_reservasi) }}"
-                                          onsubmit="return confirm('Yakin batalkan reservasi ini?')">
+                                          data-konfirmasi="Reservasi ini akan dibatalkan. Lanjutkan?" data-tombol="Ya, batalkan"
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn btn-sm btn-outline-danger">Batalkan</button>
