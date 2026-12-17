@@ -4,8 +4,8 @@
 
 @section('isi')
     <div class="auth-card">
-        <h1>Daftar Akun</h1>
-        <p class="auth-sub">Buat akun untuk mulai memesan laboratorium.</p>
+        <h3 class="fw-bold mb-1">Daftar Akun</h3>
+        <p class="text-muted mb-4">Buat akun untuk mulai memesan laboratorium.</p>
 
         <form method="POST" action="{{ route('register.proses') }}">
             @csrf
@@ -17,9 +17,9 @@
             <x-input name="password" label="Kata sandi" type="password" />
             <x-input name="password_confirmation" label="Ulangi kata sandi" type="password" />
 
-            <button type="submit" class="btn-block">Daftar</button>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Daftar</button>
         </form>
 
-        <p class="auth-alt">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+        <p class="text-center text-muted mt-3 mb-0">Sudah punya akun? <a href="...tetap yang lama...">Masuk</a></p>
     </div>
 @endsection
