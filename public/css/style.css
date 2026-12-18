@@ -20,4 +20,6 @@ main > *:nth-child(3) { animation-delay: .16s; }
 .container { max-width: 1600px; }
 
 /* Empat langkah cara memesan: otomatis menyesuaikan lebar layar */
+.grid-lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem}
 .grid-langkah { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.container { max-width: 1600px; }

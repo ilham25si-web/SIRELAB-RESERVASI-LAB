@@ -48,9 +48,9 @@
     </div>
 
     {{-- Laboratorium unggulan --}}
-    <div class="d-flex justify-content-between align-items-end mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
         <h3 class="fw-bold mb-0">Laboratorium Tersedia</h3>
-        <a href="{{ route('laboratorium.index') }}">Lihat semua <i class="bi bi-arrow-right"></i></a>
+            <a class="btn btn-outline-primary btn-sm rounded-pill px-3" href="{{ route('laboratorium.index') }}">Lihat semua <i class="bi bi-arrow-right"></i></a>
     </div>
     <div class="grid-lab mb-5">
         @forelse ($labs as $lab)
@@ -58,23 +58,22 @@
         @empty
             <div class="alert alert-light text-center" style="grid-column: 1 / -1">Belum ada laboratorium.</div>
         @endforelse
-    </div>
+            </div>
 
     {{-- Cara memesan --}}
-    <h3 class="fw-bold text-center mb-4">Cara Memesan</h3>
-    <div class="grid-langkah mb-4">
+    <h3 class="fw-bold mb-3">Cara Memesan</h3>
+    <div class="grid-langkah mb-5">
         @foreach ([
-            ['Daftar atau masuk ke akun.', 'bi-person-plus'],
-            ['Pilih laboratorium dan cek jadwalnya.', 'bi-pc-display'],
-            ['Isi form reservasi dan unggah lampiran bila perlu.', 'bi-pencil-square'],
-            ['Tunggu persetujuan dari admin.', 'bi-patch-check'],
-        ] as $i => [$teks, $ikon])
-            <div class="card border-0 shadow-sm text-center h-100">
-                <div class="card-body p-4">
-                    <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-bold mb-3"
-                          style="width:44px; height:44px">{{ $i + 1 }}</span>
-                    <div><i class="bi {{ $ikon }} fs-2 text-primary"></i></div>
-                    <p class="mb-0 mt-2">{{ $teks }}</p>
+            ['1', 'Masuk atau Daftar', 'Buat akun atau masuk dengan akun yang sudah ada.'],
+            ['2', 'Pilih Laboratorium', 'Lihat fasilitas dan jadwal tiap laboratorium.'],
+            ['3', 'Ajukan Reservasi', 'Isi tanggal, jam, keperluan, dan lampiran bila ada.'],
+            ['4', 'Tunggu Persetujuan', 'Pantau status reservasimu di menu Riwayat Reservasi.'],
+        ] as [$no, $judul, $isi])
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <div class="rounded-circle bg-primary text-white fw-bold d-inline-flex align-items-center justify-content-center mb-3" style="width:48px;height:48px">{{ $no }}</div>
+                    <h5 class="fw-bold">{{ $judul }}</h5>
+                    <p class="text-muted mb-0">{{ $isi }}</p>
                 </div>
             </div>
         @endforeach
