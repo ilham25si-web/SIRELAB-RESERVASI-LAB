@@ -3,13 +3,6 @@
 @section('judul', $laboratorium->nama_lab)
 
 @section('isi')
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('laboratorium.index') }}">Laboratorium</a></li>
-            <li class="breadcrumb-item active" aria-current="page">{{ $laboratorium->nama_lab }}</li>
-        </ol>
-    </nav>
-
     <div class="row g-4">
         <div class="col-lg-8">
             {{-- Kartu utama: foto, nama, lokasi, kapasitas, deskripsi --}}
